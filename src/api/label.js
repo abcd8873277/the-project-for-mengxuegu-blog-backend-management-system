@@ -1,0 +1,41 @@
+import request from '@/utils/request'
+export default {
+    // 分页条件查询标签列表
+    getList(query,current=1,size=20){
+        return request({
+            url:'/article/label/search',
+            method:'post',
+            data:{...query,current,size} // ←注：左边这项表示把“query”、“current”、“size”合并为一个新对象提交给后台数据接口
+        })
+    },
+    // 新增标签
+    addLabel(data){
+        return request({
+            url:'/article/label',
+            method:'post',
+            data // 注：左边这项相当于“ES5”中的“data:data”
+        })
+    },
+    // 通过ID查询标签详情
+    getById(id){
+        return request({
+            url:`/article/label/${id}`,
+            method:'get'
+        })
+    },
+    // 更新标签
+    update(data){
+        return request({
+            url:'/article/label',
+            method:'put',
+            data
+        })
+    },
+    // 通过ID删除标签
+    deleteById(id) {
+        return request({
+        url: `/article/label/${id}`,
+        method: 'delete',
+        })
+    }
+}
